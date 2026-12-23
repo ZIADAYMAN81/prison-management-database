@@ -85,13 +85,13 @@ primary key (Hall_Number)
 
 create table Supplies	
 (
-Supplie_Id int NOT NULL,
-Supplie_Type varchar(100),
-Supplie_Price int,
-Recieving_Time smalldatetime ,
+Supply_Id int NOT NULL,
+Supply_Type varchar(100),
+Supply_Price int,
+Receiving_Time smalldatetime ,
 Date_of_Expire date ,
 constraint Supplies_pk 
-primary key (Supplie_Id)
+primary key (Supply_Id)
 );
 
 
@@ -343,11 +343,11 @@ create table Require
 (
 St_Id int,
 Sup_Id int,
-Reason_of_requirment varchar(50),
+Reason_of_requirement varchar(50),
 constraint Require_pk 
 primary key (St_Id,Sup_Id),
 constraint Require_fk1
-foreign key (Sup_Id) references Supplies(Supplie_Id),
+foreign key (Sup_Id) references Supplies(Supply_Id),
 constraint Require_fk2
 foreign key (St_Id) references Staff(Staff_id)
 
@@ -403,19 +403,19 @@ insert into Remand (Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Rema
 values ('7','small',' 2005/05/05',' 2005/05/12','blackmailing people in the prison');
 
 
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('1','Food','10 ',' 2003/02/02',' 2004/02/02');
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('2','water','1','2022/02/02','2023/02/02');
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('3','medicine','200',' 2001/11/28',' 2005/11/28');
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('4','Food','500',' 2000/05/02',' 2001/05/02');
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('5','fist aid kit','150',' 2010/06/02','2012/06/02');
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('6','Food','5',' 2000/09/01',' 2001/10/01');
-insert into Supplies (Supplie_Id,Supplie_Type,Supplie_Price,Recieving_Time,Date_of_Expire)
+insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('7','water','100',' 1990/04/01',' 1991/04/01');
 
 
@@ -700,26 +700,26 @@ values ('7','1','0','20');
 
 
 
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('1','7','to drink');
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('2','6','to eat');
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('3','5','for emergency');
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('4','4','to eat');
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('5','3','for disease healing');
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('6','2','to drink');
-insert into Require(St_Id,Sup_Id,Reason_of_requirment)
+insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('7','1','to eat');
 
 
 /* Query */
 
 
-select avg (salary) as 'average salary' ,F_name as 'first name ',L_Name as 'last name', Job_Description as 'job describtion' 
+select avg (salary) as 'average salary' ,F_name as 'first name ',L_Name as 'last name', Job_Description as 'job description' 
 from Staff
 group by L_name ,F_Name,Job_Description
 having F_name ='wael' 
@@ -770,10 +770,10 @@ on A_Id=Activity_id;
 
 
 
-select  Staff_Id as 'The ID of the orderer',F_Name+' '+L_Name as 'The Name of The orderer',Supplie_Id as 'Supplie ID ',Supplie_Type as 'Supplie name',Reason_of_requirment as 'The Reason of The order',Supplie_Price as 'Supplie Price',Date_of_Expire as 'The Expiry Date of The Supplie'
+select  Staff_Id as 'The ID of the orderer',F_Name+' '+L_Name as 'The Name of The orderer',Supply_Id as 'Supply ID ',Supply_Type as 'Supply name',Reason_of_requirement as 'The Reason of The order',Supply_Price as 'Supply Price',Date_of_Expire as 'The Expiry Date of The Supply'
 from Supplies , Staff full outer join Require  
 on Staff_Id=St_Id  
-where Supplie_Id=Sup_Id ;
+where Supply_Id=Sup_Id ;
 
 
 
@@ -845,7 +845,7 @@ ON Cell_Number in (select Cell_NO
 from Supervise)
 and Cell_NO=Cell_Number;
 
-SELECT V.F_Name+' '+ V.L_Name as 'Vistor Name', Pr_Id as 'Prisoner ID'
+SELECT V.F_Name+' '+ V.L_Name as 'Visitor Name', Pr_Id as 'Prisoner ID'
 FROM Prisoner LEFT OUTER JOIN Visitor V
 ON Prisoner.P_Id = V.V_Id;
 
@@ -896,7 +896,7 @@ SELECT Cell_Capacity as 'Cell Capacity'
 FROM Cell
 WHERE  Cell_Number  between 1 and 7;
 
-SELECT MAX (Equipment_Price)as 'Max price ',AVG (Equipment_Price) as 'Avereage cost ', MIN (Equipment_Price)as 'Min cost',  SUM (Equipment_Price) as 'Total price'
+SELECT MAX (Equipment_Price)as 'Max price ',AVG (Equipment_Price) as 'Average cost ', MIN (Equipment_Price)as 'Min cost',  SUM (Equipment_Price) as 'Total price'
 FROM Equipment ;
 
 
@@ -966,7 +966,7 @@ SELECT F_Name, L_Name
 FROM Prisoner
 WHERE P_Id = '5';
 
-SELECT  MIN (Supplie_Price) as 'min supplie price', AVG (Supplie_Price) as 'average supplie price',MAX (Supplie_Price) as 'max supplie price' 
+SELECT  MIN (Supply_Price) as 'min supply price', AVG (Supply_Price) as 'average supply price',MAX (Supply_Price) as 'max supply price' 
 FROM Supplies ;
 
 
@@ -1005,7 +1005,7 @@ and Cell_NO=Cell_Number;
 
 
 
-select F_Name+' '+L_Name as'Prisoner Name',Transportation_cost as 'Transportaion Cost',Car_Arriving as 'Arriving time' ,Car_Departure as 'Departure time'
+select F_Name+' '+L_Name as'Prisoner Name',Transportation_cost as 'Transportation Cost',Car_Arriving as 'Arriving time' ,Car_Departure as 'Departure time'
 from Prisoner,Transport_by,Transportation
 where Transportation_cost=25 and pr_id=P_Id and Transportation_id=T_id;
 

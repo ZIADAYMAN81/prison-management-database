@@ -20,7 +20,7 @@ A relational database for running a prison. It covers inmates, crimes, cells and
 - **Relationship (bridge) tables for M:N relationships:** `Supervise`, `Manage`, `Utilize`, `Require`, `Transport_by`.
 - **Multivalued attribute:** `staff_Phone`, split into its own table during ER-to-relational mapping.
 
-Diagrams: [ERD](docs/erd.pdf) · [Relational schema](docs/relational_schema.pdf)
+Diagrams: [ERD](docs/erd.pdf) · [Relational schema](docs/relational_schema.pdf). These are the original coursework drawings, so a few names are spelt differently from the script.
 
 ## Example queries
 Staff earning more than the average salary:
