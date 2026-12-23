@@ -4,6 +4,8 @@
 
 A relational database for running a prison. It covers inmates, crimes, cells and halls, staff and guards, visitors, transport, equipment, supplies and activities. The project starts from an ER model and goes through relational mapping, a full schema with integrity constraints, sample data and analytical queries.
 
+![Diagram of the 22 tables and the 21 foreign keys that link them](docs/schema.png)
+
 ## Highlights
 | | |
 |---|---|
