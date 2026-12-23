@@ -16,7 +16,7 @@ A relational database for running a prison. It covers inmates, crimes, cells and
 | Query techniques | multi-table joins, nested `IN`/`EXISTS`/`ALL` subqueries, correlated subqueries, `GROUP BY` / `HAVING` |
 
 ## Data model
-- **Core entities:** `Prisoner`, `Crime`, `Cell`, `Hall`, `Staff`, `Guard`, `Visitor`, `Visit`, `Equipment`, `Supplies`, `Food`, `Activity`, `Control_Room`, `Prison_Gate`, `Trasportation`, `Remand`.
+- **Core entities:** `Prisoner`, `Crime`, `Cell`, `Hall`, `Staff`, `Guard`, `Visitor`, `Visit`, `Equipment`, `Supplies`, `Food`, `Activity`, `Control_Room`, `Prison_Gate`, `Transportation`, `Remand`.
 - **Relationship (bridge) tables for M:N relationships:** `Supervise`, `Manage`, `Utilize`, `Require`, `Transport_by`.
 - **Multivalued attribute:** `staff_Phone`, split into its own table during ER-to-relational mapping.
 

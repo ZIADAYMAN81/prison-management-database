@@ -57,13 +57,13 @@ primary key (Gate_Id)
 
 
 
-create table Trasportation 
+create table Transportation 
 (
 Transportation_id int NOT NULL,
 Car_Type varchar(100),
 Car_Arriving int ,
 Car_Departure int,
-constraint Trasportation_pk
+constraint Transportation_pk
 primary key (Transportation_id),
 );
 
@@ -219,7 +219,7 @@ primary key (pr_id,T_id ),
 constraint Transportby_fk1
 foreign key (pr_id) references Prisoner(P_id),
 constraint Transportby_fk2
-foreign key (T_id ) references Trasportation(Transportation_id)
+foreign key (T_id ) references Transportation(Transportation_id)
 );
 
 
@@ -435,19 +435,19 @@ insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime
 values ('7','between builiding C and D','6','12');
 
 
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('1','prisoners transportation vehicle','12','22');
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('2','prisoners transportation vehicle','16','23');
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('3','prisoners transportation vehicle','6','1');
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('4','prisoners transportation vehicle','17','15');
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('5','prisoners transportation vehicle','0','20');
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('6','prisoners transportation vehicle','1','22');
-insert into Trasportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
+insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
 values ('7','prisoners transportation vehicle','19','16');
 
 
@@ -874,8 +874,8 @@ FROM Equipment
 WHERE Equipment_id = Staff_Id);
 
 SELECT Car_Arriving , Car_Departure , Car_Type , P_Id as'Prisoner ID', P_Nationality , F_Name+' '+ L_Name as 'Prisoner Name'
-FROM Trasportation JOIN Prisoner
-ON Trasportation.Transportation_id = Prisoner.P_Id
+FROM Transportation JOIN Prisoner
+ON Transportation.Transportation_id = Prisoner.P_Id
 WHERE Transportation_id BETWEEN '1' AND '7';
 
 SELECT P_Id as 'Prisoner ID', F_Name+''+L_Name as 'Prisoner Name',Crime_Name as 'crime name',Remand_No as 'Remand number'
@@ -1006,7 +1006,7 @@ and Cell_NO=Cell_Number;
 
 
 select F_Name+' '+L_Name as'Prisoner Name',Transportation_cost as 'Transportaion Cost',Car_Arriving as 'Arriving time' ,Car_Departure as 'Departure time'
-from Prisoner,Transport_by,Trasportation
+from Prisoner,Transport_by,Transportation
 where Transportation_cost=25 and pr_id=P_Id and Transportation_id=T_id;
 
 
