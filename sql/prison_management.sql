@@ -4,7 +4,7 @@
    Schema, sample data and queries written by Ziad Ayman.
    Run in SSMS or Azure Data Studio: re-creates the Prison database, the
    22 tables with keys and constraints, sample data, then the queries.
-   Sample personal data (emails, phone numbers) is fictional/anonymised.
+   All names and personal details in the sample data are invented.
    ===================================================================== */
 IF DB_ID('Prison') IS NOT NULL
 BEGIN
@@ -356,51 +356,51 @@ foreign key (St_Id) references Staff(Staff_id)
 
 
 insert into Prisoner (A_Id,P_id,F_Name,L_Name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('3','1','Ziad','Ayman','2022/11/28 ','N/A','good','Egyption','muslim','Programmer',' 2023/01/01');
+values ('3','1','Omar','Hassan','2022/11/28 ','no known conditions','good','Egyptian','not recorded','Programmer',' 2023/01/01');
 insert into Prisoner (A_Id,P_id,F_name,L_name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('1','2','Mohamed  ','khairi',' 2020/11/01','suffer from chronic disease','have diabetes','Egyption','muslim','farmer',' 2023/12/01');
+values ('1','2','Mahmoud','Saleh',' 2020/11/01','takes daily medicine','stable','Egyptian','not recorded','farmer',' 2023/12/01');
 insert into Prisoner (A_Id,P_id,F_name,L_name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('5','3','Abdelrahaman ','gamal',' 2010/11/01','suffer from aids','AIDS','Egyption','christain','plumber',' 2023/11/01');
+values ('5','3','Tarek','Nabil',' 2010/11/01','needs glasses for reading','good','Egyptian','not recorded','plumber',' 2023/11/01');
 insert into Prisoner (A_Id,P_id,F_name,L_name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('7','4','yehia','safwat',' 2014/11/28',' good health but should take his pills on time','depression','Egyption','muslim','Sheikh',' 2030/01/01');
+values ('7','4','Hany','Fouad',' 2014/11/28','allergic to penicillin','good','Egyptian','not recorded','teacher',' 2030/01/01');
 insert into Prisoner (A_Id,P_id,F_name,L_name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('7','5','seif','wael',' 2015/11/01','should take his pills for withdrawal symptoms in time','drug addicit','Egyption','Jewish','drug dealer',' 2070/01/01');
+values ('7','5','Youssef','Samir',' 2015/11/01','has a check-up every month','stable','Egyptian','not recorded','driver',' 2070/01/01');
 insert into Prisoner (P_id,F_name,L_Name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('6','karim','Ahmed',' 2007/11/28','need chemo treatment','cancer','Egyption','Jewish','parking lot adminstrator',' 2100/01/01');
+values ('6','Karim','Adel',' 2007/11/28','recovering from a broken arm','recovering','Egyptian','not recorded','car park attendant',' 2100/01/01');
 insert into Prisoner (P_id,F_name,L_Name,Arrival_Time,Health_Description,Health_Status,P_Nationality ,P_Religion,Past_Job,Departure_Time)
-values ('7','Amr','el hamweet',' 2001/11/28','n/a','good','Egyption','muslim','shoplifter',' 2032/01/01');
+values ('7','Amr','Lotfy',' 2001/11/28','no known conditions','good','Egyptian','not recorded','shop assistant',' 2032/01/01');
 
 
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
-values ('1','1','murder','10/10/2010','cairo','killed the victum with knife','1');
+values ('1','1','fraud','10/10/2010','cairo','used a false name to get a loan','2');
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
-values ('2','2','sexual harasment','10/12/2002','mansoura','rapped the victum in metro','2');
+values ('2','2','burglary','10/12/2002','mansoura','broke into an office at night','2');
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
-values ('3','3','shoplifting','12/11/2020','cairo','stole from supplement store ','4');
+values ('3','3','shoplifting','12/11/2020','cairo','took goods from a shop without paying','4');
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
-values ('4','4','theft','11/10/2004','cairo','stole an atm machine','2');
+values ('4','4','theft','11/10/2004','cairo','stole a cash machine','2');
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
 values ('5','5','theft','11/02/2009','cairo','stole a car','2');
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
-values ('6','6','theft','12/12/2012','salam city','stole microbus','2');
+values ('6','6','theft','12/12/2012','salam city','stole a minibus','2');
 insert into Crime (Pr_Id,Crime_Code,Crime_Name,Crime_Time,Crime_Location,Crime_Description,Crime_Degree)
-values ('7','7','murder','11/28/2022','cairo','killed the prisdent','1');
+values ('7','7','forgery','11/28/2022','cairo','printed false train tickets','3');
 
 
 insert into Remand (Pr_Id,Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('7','1','small',' 2020/11/12',' 2020/11/19','sexual harasment inside the cell ');
+values ('7','1','small',' 2020/11/12',' 2020/11/19','broke the visiting rules');
 insert into Remand (Pr_Id,Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('6','2','medium','2011/11/11',' 2011/11/15','hit other prisoner');
+values ('6','2','medium','2011/11/11',' 2011/11/15','took part in a fight');
 insert into Remand (Pr_Id,Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('5','3','large',' 2009/09/09',' 2009/09/12','hide sharp tools');
+values ('5','3','large',' 2009/09/09',' 2009/09/12','hid a tool from the workshop');
 insert into Remand (Pr_Id,Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('4','4','small',' 2015/12/15','2015/12/20','sell cigarates inside the prison');
+values ('4','4','small',' 2015/12/15','2015/12/20','sold cigarettes to other prisoners');
 insert into Remand (Pr_Id,Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('3','5','medium',' 2009/11/16','2009/11/22','trying to escape ');
+values ('3','5','medium',' 2009/11/16','2009/11/22','tried to escape');
 insert into Remand (Pr_Id,Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('2','6','large',' 2001/01/01',' 2001/01/10','attacked the jailor');
+values ('2','6','large',' 2001/01/01',' 2001/01/10','refused to follow orders');
 insert into Remand (Remand_No,Remand_Size,Remand_Start_Time,Remand_End_Time,Remand_Reason)
-values ('7','small',' 2005/05/05',' 2005/05/12','blackmailing people in the prison');
+values ('7','small',' 2005/05/05',' 2005/05/12','damaged a door');
 
 
 insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
@@ -412,7 +412,7 @@ values ('3','medicine','200',' 2001/11/28',' 2005/11/28');
 insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('4','Food','500',' 2000/05/02',' 2001/05/02');
 insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
-values ('5','fist aid kit','150',' 2010/06/02','2012/06/02');
+values ('5','first aid kit','150',' 2010/06/02','2012/06/02');
 insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
 values ('6','Food','5',' 2000/09/01',' 2001/10/01');
 insert into Supplies (Supply_Id,Supply_Type,Supply_Price,Receiving_Time,Date_of_Expire)
@@ -420,7 +420,7 @@ values ('7','water','100',' 1990/04/01',' 1991/04/01');
 
 
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
-values ('1','builiding A','12','14 ');
+values ('1','building A','12','14 ');
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
 values ('2','building B','14','16');
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
@@ -428,11 +428,11 @@ values ('3','building C','16','18');
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
 values ('4','building D','18','20');
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
-values ('5','between builiding A and B','20','23');
+values ('5','between building A and B','20','23');
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
-values ('6','Between buliding B and C','12','6');
+values ('6','between building B and C','12','6');
 insert into Prison_Gate (Gate_Id,Gate_Location,Gate_OpeningTime,Gate_ClosingTime)
-values ('7','between builiding C and D','6','12');
+values ('7','between building C and D','6','12');
 
 
 insert into Transportation  (Transportation_id,Car_Type,Car_Arriving,Car_Departure)
@@ -457,7 +457,7 @@ values ('1','spoon','food equipment','spoon for eating with','1');
 insert into Equipment  (Equipment_Id,Equipment_Name,Equipment_Type,Equipment_Description,Equipment_Price)
 values ('2','fork','food equipment','fork for eating with','1');
 insert into Equipment  (Equipment_Id,Equipment_Name,Equipment_Type,Equipment_Description,Equipment_Price)
-values ('3','gun','jalors equipment','weapon ','5000');
+values ('3','radio','guard equipment','a radio for talking to other guards','5000');
 insert into Equipment  (Equipment_Id,Equipment_Name,Equipment_Type,Equipment_Description,Equipment_Price)
 values ('4','broom','cleaning equipment','a broom for cleaning the floors ','20');
 insert into Equipment  (Equipment_Id,Equipment_Name,Equipment_Type,Equipment_Description,Equipment_Price)
@@ -469,19 +469,19 @@ values ('7','towel','bathroom equipment','a towel for using after taking a showe
 
 
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('100','builiding A floor 1','12','0','controls lighing and display what the cameras see and closing and the opening of the cells and prison gates');
+values ('100','building A floor 1','12','0','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('200','builiding A floor 2','0','12','controls lighing and display what the cameras see and closing and the opening of the cells and prison gates');
+values ('200','building A floor 2','0','12','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('300','builiding B floor 1','12','0','controls lighing and display what the cameras see and control the closing and the opening of the cells and prison gates');
+values ('300','building B floor 1','12','0','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('400','builiding B floor 2','0','12','controls lighing and display what the cameras see and control the closing and the opening of the cells and prison gates');
+values ('400','building B floor 2','0','12','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('500','builiding C floor 1','12','0','controls lighing and display what the cameras see and control the closing and the opening of the cells and prison gates');
+values ('500','building C floor 1','12','0','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('600','builiding C floor 2','0','12','controls lighing and display what the cameras see and control the closing and the opening of the cells and prison gates');
+values ('600','building C floor 2','0','12','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 insert into Control_Room   (Room_Number,CR_Location,Work_Start_Time,Work_End_Time,Control_Panel)
-values ('700','builiding D floor 1','12','23','controls lighing and display what the cameras see and control the closing and the opening of the cells and prison gates');
+values ('700','building D floor 1','12','23','controls the lights, shows the camera pictures, and opens and closes the cells and prison gates');
 
 
 
@@ -527,47 +527,47 @@ values ('3','3','basketball','building B basketball yard','13','15');
 insert into Activity (Hall_num,Activity_Id,Activity_Name,Activity_Location,Activity_StartingTime,Activity_EndingTime)
 values ('4','4','basketball','building B basketball yard','16','18');
 insert into Activity (Hall_num,Activity_Id,Activity_Name,Activity_Location,Activity_StartingTime,Activity_EndingTime)
-values ('5','5','bakery','builiding B','10','13');
+values ('5','5','bakery','building B','10','13');
 insert into Activity (Hall_num,Activity_Id,Activity_Name,Activity_Location,Activity_StartingTime,Activity_EndingTime)
-values ('6','6','farming ','builiding c','14','17');
+values ('6','6','farming ','building C','14','17');
 insert into Activity (Hall_num,Activity_Id,Activity_Name,Activity_Location,Activity_StartingTime,Activity_EndingTime)
-values ('7','7','cleaning ','building d','14','17');
+values ('7','7','cleaning ','building D','14','17');
 
 
 
 insert into Visitor  (Pr_id,V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('7','1','Ahmad','Mohamed','driver','M','Muslim',' 1999/12/12','married','1','adly mansour');
+values ('7','1','Ahmed','Zaki','driver','M','not recorded',' 1999/12/12','married','1','el nasr street');
 insert into Visitor  (Pr_id,V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('6','2','Ashraf','Ahmed','Student','M','Muslim',' 1999/11/11','single','2','taqa street');
+values ('6','2','Ashraf','Naguib','student','M','not recorded',' 1999/11/11','single','2','taqa street');
 insert into Visitor  (Pr_id,V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('5','3','nancy','sharaf','belly dancer','F','Muslim',' 2002/12/12','single','3','haram street');
+values ('5','3','Nancy','Sami','teacher','F','not recorded',' 2002/12/12','single','3','haram street');
 insert into Visitor  (Pr_id,V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('4','4','basmala','mohamed','farmer','F','Muslim','2001/12/12','engaged','4','makram abeid street');
+values ('4','4','Basma','Fathy','farmer','F','not recorded','2001/12/12','engaged','4','makram abeid street');
 insert into Visitor  (V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('5','khaled ','abdelgaber','doctor','M','Muslim','1980/01/01','married','5','hassan el mamon street');
+values ('5','Khaled','Mounir','doctor','M','not recorded','1980/01/01','married','5','hassan el mamon street');
 insert into Visitor  (Pr_id,V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('2','6','ahmed ','elsaka','actor','M','Muslim',' 1979/01/01','married','6','mohmed aly street');
+values ('2','6','Ahmed','Shawky','engineer','M','not recorded',' 1979/01/01','married','6','mohamed aly street');
 insert into Visitor  (V_Id,F_Name,L_Name,V_Job,V_Gender,V_Religion,V_DOB,V_State,Zip_Code,Street_Name)
-values ('7','fady','kerolos','security','M','christan',' 2001/01/01','single','7','el asher street');
+values ('7','Fady','Magdy','security guard','M','not recorded',' 2001/01/01','single','7','el asher street');
 
 
 
 insert into Staff (Super_Ssn,G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('1','7','1','samy','ayman','M','user1@example.com','01000000001','12/05/2002','el taqa street','1','jailor','1000');
+values ('1','7','1','samy','fahmy','M','user1@example.com','01000000001','12/05/2002','el taqa street','1','jailor','1000');
 insert into Staff (Super_Ssn,G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('2','6','2','barkat','mohamed','M','user2@example.com','01000000002','02/02/1990','el tahrir street','2','control room staff','2000');
+values ('2','6','2','bassem','tawfik','M','user2@example.com','01000000002','02/02/1990','el tahrir street','2','control room staff','2000');
 insert into Staff (G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('5','3','ramy','ahmed','M','user3@example.com','01000000002','01/01/1970','zahraa nasr city street','3','food hall staff','1500');
+values ('5','3','ramy','hamdy','M','user3@example.com','01000000002','01/01/1970','zahraa nasr city street','3','food hall staff','1500');
 insert into Staff (G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('4','4','mostafa','ashraf','M','user4@example.com','01000000002','01/01/1969','zahraa el madii street','4','shrief assistant','2500');
+values ('4','4','mostafa','selim','M','user4@example.com','01000000002','01/01/1969','zahraa el madii street','4','assistant sheriff','2500');
 insert into Staff (G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('3','5','amr','ahmed','M','user5@example.com','01000000002','01/01/1965','90th south street','5','shrief','5000');
+values ('3','5','amr','shaker','M','user5@example.com','01000000002','01/01/1965','90th south street','5','sheriff','5000');
 insert into Staff (G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('2','6','wael ','ghonem','M','user6@example.com','01000000001','01/01/1987','el demerdash street','6','cleaning staff','1000');
+values ('2','6','wael','sobhy','M','user6@example.com','01000000001','01/01/1987','el demerdash street','6','cleaning staff','1000');
 insert into Staff (G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('1','7','wael','kafory','M','user7@example.com','01000000001','01/02/1963','el dokii street','7','jailor','1000');
+values ('1','7','wael','halim','M','user7@example.com','01000000001','01/02/1963','el dokii street','7','jailor','1000');
 insert into Staff (G_Id,Staff_Id,F_Name,L_Name,Gender,E_Mail,Phone_No,S_DOB,Street_Name,Zip_Code,Job_Description,Salary)
-values ('7','20','wael','mamdoh','M','user8@example.com','01000000001','01/02/1969','el markeb street','8','jailor manger','1800');
+values ('7','20','wael','gaber','M','user8@example.com','01000000001','01/02/1969','el markeb street','8','jailor manager','1800');
 
 
 insert into food(Food_type,F_Id)
@@ -591,13 +591,13 @@ values ('1','t-shirt');
 insert into visit (V_Id,Visit_Item)
 values ('2','pants');
 insert into visit (V_Id,Visit_Item)
-values ('3','hoddie');
+values ('3','hoodie');
 insert into visit (V_Id,Visit_Item)
-values ('4','jaket');
+values ('4','jacket');
 insert into visit (V_Id,Visit_Item)
-values ('5','chiken meal');
+values ('5','chicken meal');
 insert into visit (V_Id,Visit_Item)
-values ('6','cheese cake');
+values ('6','cheesecake');
 insert into visit (V_Id,Visit_Item)
 values ('7','om ali');
 
@@ -645,9 +645,9 @@ values ('to clean with','4','6');
 insert into Utilize(reason_of_usage,E_Id,S_ID)
 values ('to eat on','5','4');
 insert into Utilize(reason_of_usage,E_Id,S_ID)
-values ('to drink using it','6','5');
+values ('to drink from','6','5');
 insert into Utilize(reason_of_usage,E_Id,S_ID)
-values ('to use after bath','7','3');
+values ('to dry with','7','3');
 
 
 insert into Supervise(Cell_NO,S_ID,s_starttime,s_endtime)
@@ -709,7 +709,7 @@ values ('3','5','for emergency');
 insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('4','4','to eat');
 insert into Require(St_Id,Sup_Id,Reason_of_requirement)
-values ('5','3','for disease healing');
+values ('5','3','for treatment');
 insert into Require(St_Id,Sup_Id,Reason_of_requirement)
 values ('6','2','to drink');
 insert into Require(St_Id,Sup_Id,Reason_of_requirement)
@@ -777,7 +777,7 @@ where Supply_Id=Sup_Id ;
 
 
 
-select s.F_Name +' '+s.L_name as 'employee name ',s.Job_Description as 'employee job title',m.F_Name+' ' +m.L_Name as 'Manager name',m.Job_Description as'manger job title'
+select s.F_Name +' '+s.L_name as 'employee name ',s.Job_Description as 'employee job title',m.F_Name+' ' +m.L_Name as 'Manager name',m.Job_Description as'manager job title'
 from Staff s join Staff m
 on s.Super_Ssn=m.Staff_Id+1;
 
@@ -830,7 +830,7 @@ where P_Id=Pr_Id);
 
 SELECT S_DOB, Street_Name
 FROM Staff
-WHERE F_Name='samy' AND L_Name='ayman';
+WHERE F_Name='samy' AND L_Name='fahmy';
 
 SELECT SUM (Salary) AS 'SUM SALARY', AVG (Salary) AS 'AVG SALARY', MIN (Salary) AS 'MIN SALARY', MAX (Salary)AS 'MAX SALARY'
 FROM Staff WHERE Staff_Id  BETWEEN '1' AND '7';
