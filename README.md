@@ -44,7 +44,7 @@ WHERE m.S_ID = Staff_Id AND Remand_No = R_no
 1. Open `sql/prison_management.sql` in **SQL Server Management Studio** or Azure Data Studio.
 2. Execute the whole script. It safely drops any existing `Prison` database, re-creates it, switches to it (`USE Prison`), builds the 22 tables, loads the sample data and runs the queries.
 
-All names and personal details in the sample data are invented.
+Sample personal data in the script (names, emails, phone numbers) is fictional or anonymised.
 
 ## Possible extensions
 Views for common reports, stored procedures for admissions and transfers, triggers for cell-capacity checks, `CHECK` constraints and indexing for the query workload.
